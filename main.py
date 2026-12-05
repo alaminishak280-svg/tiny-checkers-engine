@@ -57,7 +57,7 @@ def ev(b):
   elif p=='w':s-=100+8*(7-r)+(12 if r==7 else 0)
   elif p=='W':s-=300
  return s
-T={};N=[0];C=5000
+T={};N=[0];C=5000;K={};H={}
 class A(Exception):pass
 def sr(b,s,d,a,be,pl):
  N[0]+=1
@@ -74,12 +74,12 @@ def sr(b,s,d,a,be,pl):
  else:
   k=(tuple(b),s,d);t=T.get(k)
   if t and t in ms:ms.remove(t);ms.insert(0,t)
-  ms.sort(key=lambda m:(-sum(300 if b[md(a,c)] in 'BW' else 100 for a,c in zip(m,m[1:]) if abs(a//4-c//4)==2),-len(m)))
+  ms.sort(key=lambda m:(-(m==K.get(pl))*999,-H.get((m[0],m[1]),0),-sum(300 if b[md(a,c)] in 'BW' else 100 for a,c in zip(m,m[1:]) if abs(a//4-c//4)==2),-len(m)))
  best=-99999;bm=None
  for m in ms:
   v=-sr(ap(b,m),-s,d-1,-be,-a,pl+1)
   if v>best:best=v;bm=m
-  if best>=be:break
+  if best>=be:K[pl]=m;H[(m[0],m[1])]=H.get((m[0],m[1]),0)+1;break
   a=max(a,best)
  if d>0:T[(tuple(b),s,d)]=bm
  return best
@@ -101,7 +101,7 @@ def choose(pos,legal):
 while True:
  g=post("/game",{})
  if g["status"]=="done":break
- T.clear()
+ T.clear();K.clear();H.clear()
  while g["status"]=="your_move":
   g=post("/move",{"game":g["game"],"move":choose(g["position"],g["legal_moves"])})
  print(f"game {g['game']}: {g['outcome']} by {g['reason']}",file=sys.stderr)

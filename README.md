@@ -8,9 +8,10 @@ A 4 KB Python checkers engine for the [make.fun Tiny Checkers bounty](https://ma
 
 - Own move generator on the 32-square board (English draughts: compulsory captures, multi-jump must continue, crowning ends the move)
 - Negamax alpha-beta + transposition table (best-move ordering) + capture-only quiescence
+- Killer moves + history table for move ordering (the cutting move per ply tried first)
 - Iterative deepening depths 2/4/6/8 with a fixed node cap (deterministic — no clock-sized search, so final trials replay byte-for-byte)
-- Transposition table cleared at the start of every game, so live and replay runs agree
+- Transposition table, killer moves and history cleared at the start of every game, so live and replay runs agree
 - Eval: man 100 + 8×rank-progress + 12 back-rank guard, king 300
 - Python 3.13 stdlib only, no network, no model calls
 
-Practice grade (local, trials 0–1): Elo ~702, deterministic — 2 finished, 0 nondeterministic.
+Practice grade (local, trials 0–1): Elo ~842 (trials 866 / 819), deterministic — 2 finished, 0 nondeterministic. v5 adds killer moves + history table (+140 Elo over the v4 submission's ~702).
