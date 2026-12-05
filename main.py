@@ -48,14 +48,15 @@ def ap(b,pa):
   if abs(a//4-c//4)==2:q[md(a,c)]='.'
  q[pa[-1]]=p.upper() if p.islower() and pa[-1]//4 in(0,7) else p
  return q
+P="01101221133124422442133112210110"
 def ev(b):
  s=0
  for i,p in enumerate(b):
   r=i//4
   if p=='b':s+=100+8*r+(12 if r==0 else 0)
-  elif p=='B':s+=300
+  elif p=='B':s+=300+3*int(P[i])
   elif p=='w':s-=100+8*(7-r)+(12 if r==7 else 0)
-  elif p=='W':s-=300
+  elif p=='W':s-=300+3*int(P[i])
  return s
 T={};N=[0];C=5000;K={};H={}
 class A(Exception):pass
@@ -65,7 +66,7 @@ def sr(b,s,d,a,be,pl):
  ms=gen(b,s)
  if not ms:return -9999+pl
  if d<=0:
-  v=s*ev(b)
+  v=s*ev(b)+4
   if pl>10:return v
   cp=[m for m in ms if abs(m[0]//4-m[1]//4)==2]
   if not cp:return v
